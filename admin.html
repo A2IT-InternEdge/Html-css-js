@@ -100,9 +100,9 @@
 
   function deleteUser(index) {
     let users = JSON.parse(localStorage.getItem("users")) || [];
-    users.splice(index, 1);
+    users.splice(index, 1); //(index, deleteItem)
     localStorage.setItem("users", JSON.stringify(users));
-    loadUsers(); // refresh table
+    loadUsers(); // refresh table without reloading
   }
 
   loadUsers();
