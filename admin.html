@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:linear-gradient( to bottom left, lightcoral,skyblue,pink);
+      background-size: 100% 100%;
+       height: 90vh;
+      background-repeat: no-repeat;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    th {
+      background-color: rgb(254, 89, 116);
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .delete-btn {
+      background:rgb(0, 238, 255);
+
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      background: rgb(228, 96, 118);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Admin Panel - Registered Users</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="userTable">
+      <!-- Data will load here -->
+    </tbody>
+  </table>
+
+<script>
+  function loadUsers() {
+    const users = JSON.parse(localStorage.getItem("users")) || [];// or
+    let table = "";
+
+    users.forEach((user, index) => {
+      table += `
+        <tr>
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+          <td>${user.password}</td>
+          <td>
+            <button class="delete-btn" onclick="deleteUser(${index})">Delete</button>
+          </td>
+        </tr>`;
+    });
+
+    document.getElementById("userTable").innerHTML = table;
+  }
+
+  function deleteUser(index) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users.splice(index, 1);
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers(); // refresh table
+  }
+
+  loadUsers();
+</script>
+
+</body>
+</html>

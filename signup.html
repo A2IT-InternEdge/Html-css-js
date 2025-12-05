@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Form</title>
+
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+ body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ff7eb3,skyblue, #ff7a5c);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.container {
+  width: 380px;
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 15px;
+  box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.7);
+
+}
+
+h2 {
+    margin-top: -8px;
+  text-align: center;
+  margin-bottom: 22px;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: rgb(93, 182, 216);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #f14584;
+  transform: scale(1.06);
+}
+
+
+  </style>
+
+</head>
+<body>
+
+
+  <div class="container">
+    <h2>Signup Form</h2>
+    <form onsubmit="return signupUser()">
+      <input type="text" id="name" placeholder="Enter Name">
+      <input type="email" id="email" placeholder="Enter Email">
+      <input type="password" id="password" placeholder="Enter Password">
+      <button type="submit">Signup</button>
+    </form>
+  </div>
+
+<script src="final.js"></script>
+
+</body>
+</html>
